@@ -881,14 +881,20 @@
                 <p id="pinError" class="text-[#b9384f] font-bold hidden">PIN Salah! Periksa kembali.</p>
                 <button type="submit" class="w-full bg-kemenimipas-800 hover:bg-kemenimipas-900 text-white font-black py-3 rounded-xl text-xs shadow-md transition">Login Admin</button>
             </form>
+            <div class="pt-1">
+                <button type="button" onclick="openForgotPinModal()" class="text-[11px] font-bold text-kemenimipas-700 hover:text-kemenimipas-900 underline transition">Lupa PIN / Reset Password?</button>
+            </div>
         </div>
     </div>
 
     <!-- MODAL 4: DASHBOARD ADMIN UTUH -->
     <div id="adminDashModal" class="fixed inset-0 z-50 bg-[#e7eef6] hidden flex-col text-slate-800">
-        <div class="header-identity-bg text-white p-4 flex items-center justify-between shadow-md border-b-2 border-gold-500/60">
+        <div class="header-identity-bg text-white p-4 flex items-center justify-between gap-2 shadow-md border-b-2 border-gold-500/60">
             <h2 class="text-sm sm:text-base font-black flex items-center gap-2"><i class="fa-solid fa-chart-pie text-gold-400"></i> Dashboard Monitoring SIAGA Kanim Agam</h2>
-            <button onclick="closeModal('adminDashModal')" class="bg-[#b9384f] hover:bg-[#9f2d42] text-white px-3 py-1.5 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-xmark mr-1"></i> Tutup</button>
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button onclick="openModal('changePinModal')" class="bg-gold-500 hover:bg-gold-400 text-kemenimipas-950 px-3 py-1.5 rounded-xl text-xs font-extrabold transition shadow-sm"><i class="fa-solid fa-key mr-1"></i> Ganti PIN</button>
+                <button onclick="closeModal('adminDashModal')" class="bg-[#b9384f] hover:bg-[#9f2d42] text-white px-3 py-1.5 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-xmark mr-1"></i> Tutup</button>
+            </div>
         </div>
         <div class="p-4 sm:p-6 overflow-y-auto flex-grow max-w-4xl mx-auto w-full space-y-4 text-xs">
             <div class="flex gap-3">
@@ -910,6 +916,63 @@
                     <tbody id="tabelAduanBody" class="divide-y divide-kemenimipas-100 text-slate-600"></tbody>
                 </table>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: GANTI PIN ADMIN -->
+    <div id="changePinModal" class="fixed inset-0 z-[60] bg-kemenimipas-950/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 relative shadow-2xl border border-kemenimipas-200 text-slate-800 space-y-3">
+            <button onclick="closeChangePinModal()" class="absolute top-4 right-4 text-slate-400 hover:text-kemenimipas-900 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            <div class="text-center space-y-1">
+                <div class="w-12 h-12 rounded-2xl bg-[#fcf8ec] text-[#9c7919] border border-[#efe2ba] flex items-center justify-center text-xl mx-auto">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3 class="font-black text-kemenimipas-900 text-base">Ganti PIN Admin</h3>
+                <p class="text-[11px] text-slate-500">Ubah PIN keamanan akses Dashboard Admin</p>
+            </div>
+            <form onsubmit="changeAdminPin(event)" class="space-y-2.5 text-xs font-semibold">
+                <div>
+                    <label class="block text-kemenimipas-900 mb-1">PIN Lama *</label>
+                    <input type="password" id="oldAdminPin" required placeholder="Masukkan PIN saat ini" class="w-full bg-kemenimipas-50/50 border border-kemenimipas-200 rounded-xl p-2.5 text-center font-bold outline-none focus:border-kemenimipas-800 focus:bg-white transition">
+                </div>
+                <div>
+                    <label class="block text-kemenimipas-900 mb-1">PIN Baru *</label>
+                    <input type="password" id="newAdminPin" required minlength="4" placeholder="Minimal 4 karakter" class="w-full bg-kemenimipas-50/50 border border-kemenimipas-200 rounded-xl p-2.5 text-center font-bold outline-none focus:border-kemenimipas-800 focus:bg-white transition">
+                </div>
+                <div>
+                    <label class="block text-kemenimipas-900 mb-1">Konfirmasi PIN Baru *</label>
+                    <input type="password" id="confirmAdminPin" required minlength="4" placeholder="Ulangi PIN baru" class="w-full bg-kemenimipas-50/50 border border-kemenimipas-200 rounded-xl p-2.5 text-center font-bold outline-none focus:border-kemenimipas-800 focus:bg-white transition">
+                </div>
+                <p id="changePinMsg" class="hidden text-center font-bold text-[11px] py-1 px-2 rounded-lg"></p>
+                <button type="submit" class="w-full bg-kemenimipas-800 hover:bg-kemenimipas-900 text-white font-black py-3 rounded-xl text-xs shadow-md transition">Simpan PIN Baru</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 6: LUPA PIN ADMIN -->
+    <div id="forgotPinModal" class="fixed inset-0 z-[60] bg-kemenimipas-950/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 relative shadow-2xl border border-kemenimipas-200 text-slate-800 space-y-3">
+            <button onclick="closeForgotPinModal()" class="absolute top-4 right-4 text-slate-400 hover:text-kemenimipas-900 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            <div class="text-center space-y-1">
+                <div class="w-12 h-12 rounded-2xl bg-[#f1f8f5] text-[#2e7d63] border border-[#d3e8df] flex items-center justify-center text-xl mx-auto">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3 class="font-black text-kemenimipas-900 text-base">Lupa Password / Reset PIN</h3>
+                <p class="text-[11px] text-slate-500">Permintaan reset password dikirim ke WhatsApp Imigrasi Agam (<strong class="text-kemenimipas-900">0852 7465 6300</strong>)</p>
+            </div>
+            <form onsubmit="sendForgotPinWA(event)" class="space-y-2.5 text-xs font-semibold">
+                <div>
+                    <label class="block text-kemenimipas-900 mb-1">Nama / NIP Petugas *</label>
+                    <input type="text" id="forgotPetugasNama" required placeholder="Masukkan nama atau NIP" class="w-full bg-kemenimipas-50/50 border border-kemenimipas-200 rounded-xl p-2.5 text-center font-bold outline-none focus:border-kemenimipas-800 focus:bg-white transition">
+                </div>
+                <div>
+                    <label class="block text-kemenimipas-900 mb-1">Catatan Tambahan (Opsional)</label>
+                    <input type="text" id="forgotPetugasCatatan" placeholder="Contoh: Lupa PIN dashboard SIAGA" class="w-full bg-kemenimipas-50/50 border border-kemenimipas-200 rounded-xl p-2.5 text-center font-bold outline-none focus:border-kemenimipas-800 focus:bg-white transition">
+                </div>
+                <button type="submit" class="w-full bg-[#2e7d63] hover:bg-[#23634e] text-white font-black py-3 rounded-xl flex items-center justify-center gap-2 shadow-md text-xs transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Kirim Reset via WA Imigrasi Agam
+                </button>
+            </form>
         </div>
     </div>
 
@@ -1086,6 +1149,80 @@
             } else {
                 document.getElementById('pinError').classList.remove('hidden');
             }
+        }
+
+        function closeChangePinModal() {
+            closeModal('changePinModal');
+            document.getElementById('oldAdminPin').value = '';
+            document.getElementById('newAdminPin').value = '';
+            document.getElementById('confirmAdminPin').value = '';
+            const msgEl = document.getElementById('changePinMsg');
+            msgEl.classList.add('hidden');
+        }
+
+        function changeAdminPin(e) {
+            e.preventDefault();
+            const currentPin = localStorage.getItem('siaga_admin_pin') || '1234';
+            const oldPin = document.getElementById('oldAdminPin').value;
+            const newPin = document.getElementById('newAdminPin').value.trim();
+            const confirmPin = document.getElementById('confirmAdminPin').value.trim();
+            const msgEl = document.getElementById('changePinMsg');
+
+            msgEl.classList.remove('hidden', 'bg-[#fdf4f5]', 'text-[#b9384f]', 'bg-[#f1f8f5]', 'text-[#2e7d63]');
+
+            if (oldPin !== currentPin) {
+                msgEl.textContent = 'PIN lama tidak sesuai.';
+                msgEl.classList.add('bg-[#fdf4f5]', 'text-[#b9384f]');
+                return;
+            }
+            if (newPin.length < 4) {
+                msgEl.textContent = 'PIN baru minimal 4 karakter.';
+                msgEl.classList.add('bg-[#fdf4f5]', 'text-[#b9384f]');
+                return;
+            }
+            if (newPin !== confirmPin) {
+                msgEl.textContent = 'Konfirmasi PIN baru tidak cocok.';
+                msgEl.classList.add('bg-[#fdf4f5]', 'text-[#b9384f]');
+                return;
+            }
+
+            localStorage.setItem('siaga_admin_pin', newPin);
+            msgEl.textContent = 'PIN Admin berhasil diperbarui!';
+            msgEl.classList.add('bg-[#f1f8f5]', 'text-[#2e7d63]');
+
+            setTimeout(() => {
+                closeChangePinModal();
+            }, 900);
+        }
+
+        function openForgotPinModal() {
+            closeModal('pinModal');
+            document.getElementById('pinError').classList.add('hidden');
+            openModal('forgotPinModal');
+        }
+
+        function closeForgotPinModal() {
+            closeModal('forgotPinModal');
+            document.getElementById('forgotPetugasNama').value = '';
+            document.getElementById('forgotPetugasCatatan').value = '';
+        }
+
+        function sendForgotPinWA(e) {
+            e.preventDefault();
+            const namaPetugas = document.getElementById('forgotPetugasNama').value.trim();
+            const catatan = document.getElementById('forgotPetugasCatatan').value.trim();
+            const { tanggal, waktu } = formatTanggalWaktuSekarang();
+
+            let msg = `*PERMINTAAN RESET PASSWORD / PIN ADMIN (SIAGA KANIM AGAM)*
+*Waktu:* ${tanggal}, ${waktu}
+*Petugas:* ${namaPetugas}`;
+            if (catatan) {
+                msg += `
+*Catatan:* ${catatan}`;
+            }
+
+            window.open(`https://wa.me/6285274656300?text=${encodeURIComponent(msg)}`, '_blank');
+            closeForgotPinModal();
         }
 
         function renderTableAduan() {
